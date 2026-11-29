@@ -49,10 +49,13 @@ xvfb-run --auto-servernum ./UnittestsConsole --all --format=plain
 
 Open `src/test/Unittests.dpr` in the Delphi IDE (it creates the
 `Unittests.dproj`, which is not checked in) and run it, or build it from the
-command line, e.g. from `src/test/`:
+command line. Run the IDE's `rsvars.bat` first so `BDS` is set, then from
+`src/test/` (verified with Delphi 2009, dcc32 20.0, using the DUnit copy that
+ships with Delphi):
 
 ```
-dcc32 -U..\main Unittests.dpr
+set DU=%BDS%\source\DUnit\src
+dcc32 -B "-U%BDS%\lib;..\main;%DU%" "-I%DU%" "-R%BDS%\lib;%DU%" Unittests.dpr
 Unittests.exe
 ```
 
