@@ -55,7 +55,8 @@ unit Log4D;
   - make TLogLevel.Create() public to add User defined Log Levels
   - TLogLogger.IsEnabledFor() must use the same logic as TLogLogger.Log()
 
-  changes by svenHarazim and michaelJustin
+  changes by svenHarazim (github.com/landrix/Log4d-for-Delphi, 2016),
+  ported into this codebase by michaelJustin:
   - removed jedi.inc and add IF / IFEND blocks
   - add methods with signature (const Fmt: string; const Args: array of const; const Err: Exception = nil);
   - use const on string arguments

@@ -10,7 +10,7 @@ trunk, so releases are tagged and dated instead of version-bumped.
 ## [Unreleased]
 
 ### Added
-- `%r` pattern support for logging elapsed time (a97f04c)
+- `%r` pattern support for logging elapsed time (1d35654)
 - An fpcunit test suite under `src/test` (50 tests covering `TLogLevel`,
   `TLogEvent`, `TLogLogger`/`TLogHierarchy`, `TLogPatternLayout`, the
   filter classes, `TLogFileAppender`, and both configurators), plus
@@ -43,6 +43,10 @@ trunk, so releases are tagged and dated instead of version-bumped.
   (e3b041c, 4fd9a84)
 
 ### Changed
+- Clarified in the `Log4D.pas` header that the five "svenHarazim and
+  michaelJustin" changes originated in Sven Harazim's fork and were ported
+  in by Michael Justin
+  ([#29](https://github.com/michaelJustin/log4d/issues/29))
 - Refactored log file creation in `TLogFileAppender.SetLogFile`
   ([#23](https://github.com/michaelJustin/log4d/pull/23))
 - Removed the `HAS_UNIT_CONTNRS` conditional define and its usage
