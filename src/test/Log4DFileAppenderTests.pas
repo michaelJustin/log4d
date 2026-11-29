@@ -35,6 +35,9 @@ type
 implementation
 
 uses
+  {$IFNDEF FPC}
+  Windows,
+  {$ENDIF}
   SysUtils, Classes;
 
 { TLogFileAppenderTests }
@@ -42,11 +45,24 @@ uses
 var
   TestDirCounter: Integer;
 
+function TempDir: string;
+{$IFNDEF FPC}
+var
+  Buffer: array[0..MAX_PATH] of Char;
+{$ENDIF}
+begin
+  {$IFDEF FPC}
+  Result := GetTempDir;
+  {$ELSE}
+  SetString(Result, Buffer, GetTempPath(MAX_PATH, Buffer));
+  {$ENDIF}
+end;
+
 procedure TLogFileAppenderTests.SetUp;
 begin
   Inc(TestDirCounter);
   FLogger  := TLogLogger.Create('test.fileappender.logger');
-  FTestDir := IncludeTrailingPathDelimiter(GetTempDir) +
+  FTestDir := IncludeTrailingPathDelimiter(TempDir) +
     'log4d-test-' + IntToStr(TestDirCounter) + '-' + IntToStr(Random(MaxInt));
   ForceDirectories(FTestDir);
   FLogFile := IncludeTrailingPathDelimiter(FTestDir) + 'test.log';
@@ -64,25 +80,32 @@ end;
 function TLogFileAppenderTests.ReadFileContent(const FileName: string): string;
 var
   Stream: TFileStream;
+  Bytes: AnsiString;
 begin
+  // read the raw bytes, so that the result is the same on Delphi
+  // (UnicodeString) and Free Pascal (AnsiString)
+  Bytes := '';
   Stream := TFileStream.Create(FileName, fmOpenRead or fmShareDenyNone);
   try
-    SetLength(Result, Stream.Size);
+    SetLength(Bytes, Stream.Size);
     if Stream.Size > 0 then
-      Stream.ReadBuffer(Result[1], Stream.Size);
+      Stream.ReadBuffer(Bytes[1], Stream.Size);
   finally
     Stream.Free;
   end;
+  Result := string(Bytes);
 end;
 
 procedure TLogFileAppenderTests.WriteFileContent(const FileName, Content: string);
 var
   Stream: TFileStream;
+  Bytes: AnsiString;
 begin
+  Bytes := AnsiString(Content);
   Stream := TFileStream.Create(FileName, fmCreate);
   try
-    if Length(Content) > 0 then
-      Stream.WriteBuffer(Content[1], Length(Content));
+    if Length(Bytes) > 0 then
+      Stream.WriteBuffer(Bytes[1], Length(Bytes));
   finally
     Stream.Free;
   end;
@@ -186,6 +209,10 @@ begin
 end;
 
 initialization
+  {$IFDEF FPC}
   RegisterTest(TLogFileAppenderTests);
+  {$ELSE}
+  RegisterTest(TLogFileAppenderTests.Suite);
+  {$ENDIF}
 
 end.

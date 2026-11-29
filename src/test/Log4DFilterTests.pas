@@ -205,6 +205,10 @@ begin
 end;
 
 initialization
+  {$IFDEF FPC}
   RegisterTest(TLogFilterTests);
+  {$ELSE}
+  RegisterTest(TLogFilterTests.Suite);
+  {$ENDIF}
 
 end.

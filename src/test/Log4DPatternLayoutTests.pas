@@ -133,6 +133,10 @@ begin
 end;
 
 initialization
+  {$IFDEF FPC}
   RegisterTest(TLogPatternLayoutTests);
+  {$ELSE}
+  RegisterTest(TLogPatternLayoutTests.Suite);
+  {$ENDIF}
 
 end.

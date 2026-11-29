@@ -14,6 +14,7 @@ uses
   Log4DHTMLLayoutTests in 'Log4DHTMLLayoutTests.pas',
   Log4DFilterTests in 'Log4DFilterTests.pas',
   Log4DFileAppenderTests in 'Log4DFileAppenderTests.pas',
+  Log4DRollingFileAppenderTests in 'Log4DRollingFileAppenderTests.pas',
   Log4DConfiguratorTests in 'Log4DConfiguratorTests.pas';
 
 {$R *.res}

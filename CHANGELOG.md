@@ -20,6 +20,12 @@ trunk, so releases are tagged and dated instead of version-bumped.
 - `.github/workflows/tests.yml`: builds and runs the fpcunit suite headless
   on `windows-latest` and `ubuntu-latest`, modeled on slf4p's `tests.yml`
   (closes [#25](https://github.com/michaelJustin/log4d/issues/25))
+- Tests for `TLogRollingFileAppender` (option parsing, rollover, backup
+  shifting) in `Log4DRollingFileAppenderTests`
+- `src/test/Unittests.dpr`: a Delphi/DUnit project for the test suite, with
+  a GUI runner by default and a console runner when given any parameter;
+  the test units now register their suites and handle temp directories and
+  file contents in a way that compiles under both FPCUnit and DUnit
 
 ### Fixed
 - `TLogHTMLLayout` now HTML-escapes the message, logger name, NDC, level

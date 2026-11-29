@@ -84,6 +84,10 @@ begin
 end;
 
 initialization
+  {$IFDEF FPC}
   RegisterTest(TLogLevelTests);
+  {$ELSE}
+  RegisterTest(TLogLevelTests.Suite);
+  {$ENDIF}
 
 end.

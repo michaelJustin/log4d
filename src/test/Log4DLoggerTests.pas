@@ -121,6 +121,10 @@ begin
 end;
 
 initialization
+  {$IFDEF FPC}
   RegisterTest(TLogLoggerTests);
+  {$ELSE}
+  RegisterTest(TLogLoggerTests.Suite);
+  {$ENDIF}
 
 end.

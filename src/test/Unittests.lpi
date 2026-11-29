@@ -107,6 +107,10 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="Log4DRollingFileAppenderTests.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="Log4DConfiguratorTests.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
