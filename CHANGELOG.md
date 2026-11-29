@@ -43,9 +43,9 @@ trunk, so releases are tagged and dated instead of version-bumped.
   (e3b041c, 4fd9a84)
 
 ### Changed
-- Clarified in the `Log4D.pas` header that the five "svenHarazim and
-  michaelJustin" changes originated in Sven Harazim's fork and were ported
-  in by Michael Justin
+- The `Log4D.pas` header now points to Sven Harazim's
+  landrix/Log4d-for-Delphi repository next to the "svenHarazim and
+  michaelJustin" changes
   ([#29](https://github.com/michaelJustin/log4d/issues/29))
 - Refactored log file creation in `TLogFileAppender.SetLogFile`
   ([#23](https://github.com/michaelJustin/log4d/pull/23))
