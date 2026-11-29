@@ -95,6 +95,10 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="Log4DHTMLLayoutTests.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="Log4DFilterTests.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>

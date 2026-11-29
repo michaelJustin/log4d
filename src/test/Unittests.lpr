@@ -11,6 +11,7 @@ uses
   Log4DEventTests in 'Log4DEventTests.pas',
   Log4DLoggerTests in 'Log4DLoggerTests.pas',
   Log4DPatternLayoutTests in 'Log4DPatternLayoutTests.pas',
+  Log4DHTMLLayoutTests in 'Log4DHTMLLayoutTests.pas',
   Log4DFilterTests in 'Log4DFilterTests.pas',
   Log4DFileAppenderTests in 'Log4DFileAppenderTests.pas',
   Log4DConfiguratorTests in 'Log4DConfiguratorTests.pas';

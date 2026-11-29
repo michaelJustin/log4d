@@ -22,6 +22,11 @@ trunk, so releases are tagged and dated instead of version-bumped.
   (closes [#25](https://github.com/michaelJustin/log4d/issues/25))
 
 ### Fixed
+- `TLogHTMLLayout` now HTML-escapes the message, logger name, NDC, level
+  name, error message and page title, so logged text containing markup can
+  no longer inject HTML or script into the log page; covered by the new
+  `Log4DHTMLLayoutTests` (closes
+  [#24](https://github.com/michaelJustin/log4d/issues/24))
 - Corrected casing of the `SyncObjs`/`syncobjs` unit reference for
   case-sensitive Linux builds (f11fc02, cb1e63f)
 - Linux CI: install `fp-units-rtl`, `fp-units-fcl` and `fp-units-base` so

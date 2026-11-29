@@ -2296,7 +2296,27 @@ end;
 
 { TLogHTMLLayout --------------------------------------------------------------}
 
-{ Write a HTML table row for each event. }
+{ Replace the characters that are significant in HTML (&, <, >, " and ')
+  with their character references, so that logged text is shown as text
+  instead of being interpreted as markup by the browser. }
+function EscapeHTML(const Value: string): string;
+var
+  I: Integer;
+begin
+  Result := '';
+  for I := 1 to Length(Value) do
+    case Value[I] of
+      '&': Result := Result + '&amp;';
+      '<': Result := Result + '&lt;';
+      '>': Result := Result + '&gt;';
+      '"': Result := Result + '&quot;';
+      '''': Result := Result + '&#39;';
+    else
+      Result := Result + Value[I];
+    end;
+end;
+
+{ Write a HTML table row for each event. Logged values are HTML-escaped. }
 function TLogHTMLLayout.Format(const Event: TLogEvent): string;
 var
   ErrorMessage: string;
@@ -2304,16 +2324,17 @@ begin
   Result := '<tr><td>' + IntToStr(Event.ElapsedTime) +
     '</td><td>' + IntToStr(Event.ThreadId) + '</td><td>';
   if Event.Level = Debug then
-    Result := Result + '<font color="#339933">' + Event.Level.Name +
-      '</font>'
+    Result := Result + '<font color="#339933">' +
+      EscapeHTML(Event.Level.Name) + '</font>'
   else if Event.Level.IsGreaterOrEqual(Warn) then
-    Result := Result + '<font color="#993300"><strong>' + Event.Level.Name +
-      '</strong></font>'
+    Result := Result + '<font color="#993300"><strong>' +
+      EscapeHTML(Event.Level.Name) + '</strong></font>'
   else
-    Result := Result + Event.Level.Name;
-  Result := Result + '</td><td>' + Event.LoggerName + '</td>' +
-    '<td>' + Event.NDC + '</td><td>' + Event.Message + '</td></tr>' + CRLF;
-  ErrorMessage := Event.ErrorMessage;
+    Result := Result + EscapeHTML(Event.Level.Name);
+  Result := Result + '</td><td>' + EscapeHTML(Event.LoggerName) + '</td>' +
+    '<td>' + EscapeHTML(Event.NDC) + '</td><td>' + EscapeHTML(Event.Message) +
+    '</td></tr>' + CRLF;
+  ErrorMessage := EscapeHTML(Event.ErrorMessage);
   if ErrorMessage <> '' then
     Result := Result + '<tr><td bgcolor="#993300" ' +
       'style="color: White; font-size: xx-small;" colspan="6">' +
@@ -2338,7 +2359,7 @@ begin
   Result := '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" ' +
     '"http://www.w3.org/TR/html4/loose.dtd">' + CRLF +
     '<html>' + CRLF + '<head>' + CRLF +
-    '<title>' + Title + '</title>' + CRLF +
+    '<title>' + EscapeHTML(Title) + '</title>' + CRLF +
     '<style type="text/css">' + CRLF +
     '<!--' + CRLF +
     'body, table {font-family: arial,sans-serif; font-size: x-small;}' + CRLF +
