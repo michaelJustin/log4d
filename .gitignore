@@ -92,6 +92,10 @@ backup
 *.res
 *.rst
 
+# Free Pascal test runners built on Linux (no .exe suffix)
+src/test/Unittests
+src/test/UnittestsConsole
+
 # Other
 *.log
 

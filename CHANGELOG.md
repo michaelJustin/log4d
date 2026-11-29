@@ -10,7 +10,7 @@ trunk, so releases are tagged and dated instead of version-bumped.
 ## [Unreleased]
 
 ### Added
-- `%r` pattern support for logging elapsed time (a97f04c)
+- `%r` pattern support for logging elapsed time (1d35654)
 - An fpcunit test suite under `src/test` (50 tests covering `TLogLevel`,
   `TLogEvent`, `TLogLogger`/`TLogHierarchy`, `TLogPatternLayout`, the
   filter classes, `TLogFileAppender`, and both configurators), plus
@@ -20,8 +20,19 @@ trunk, so releases are tagged and dated instead of version-bumped.
 - `.github/workflows/tests.yml`: builds and runs the fpcunit suite headless
   on `windows-latest` and `ubuntu-latest`, modeled on slf4p's `tests.yml`
   (closes [#25](https://github.com/michaelJustin/log4d/issues/25))
+- Tests for `TLogRollingFileAppender` (option parsing, rollover, backup
+  shifting) in `Log4DRollingFileAppenderTests`
+- `src/test/Unittests.dpr`: a Delphi/DUnit project for the test suite, with
+  a GUI runner by default and a console runner when given any parameter;
+  the test units now register their suites and handle temp directories and
+  file contents in a way that compiles under both FPCUnit and DUnit
 
 ### Fixed
+- `TLogHTMLLayout` now HTML-escapes the message, logger name, NDC, level
+  name, error message and page title, so logged text containing markup can
+  no longer inject HTML or script into the log page; covered by the new
+  `Log4DHTMLLayoutTests` (closes
+  [#24](https://github.com/michaelJustin/log4d/issues/24))
 - Corrected casing of the `SyncObjs`/`syncobjs` unit reference for
   case-sensitive Linux builds (f11fc02, cb1e63f)
 - Linux CI: install `fp-units-rtl`, `fp-units-fcl` and `fp-units-base` so
@@ -32,6 +43,10 @@ trunk, so releases are tagged and dated instead of version-bumped.
   (e3b041c, 4fd9a84)
 
 ### Changed
+- Clarified in the `Log4D.pas` header that the five "svenHarazim and
+  michaelJustin" changes originated in Sven Harazim's fork and were ported
+  in by Michael Justin
+  ([#29](https://github.com/michaelJustin/log4d/issues/29))
 - Refactored log file creation in `TLogFileAppender.SetLogFile`
   ([#23](https://github.com/michaelJustin/log4d/pull/23))
 - Removed the `HAS_UNIT_CONTNRS` conditional define and its usage

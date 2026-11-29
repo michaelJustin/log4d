@@ -95,11 +95,19 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
+        <Filename Value="Log4DHTMLLayoutTests.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
         <Filename Value="Log4DFilterTests.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="Log4DFileAppenderTests.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="Log4DRollingFileAppenderTests.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>

@@ -100,6 +100,10 @@ begin
 end;
 
 initialization
+  {$IFDEF FPC}
   RegisterTest(TLogConfiguratorTests);
+  {$ELSE}
+  RegisterTest(TLogConfiguratorTests.Suite);
+  {$ENDIF}
 
 end.
